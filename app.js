@@ -6,7 +6,7 @@
   "use strict";
 
   var C = window.WARTA_CONFIG || {};
-  var IMG = "/assets/img/";
+  var IMG = "assets/img/";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var GOVERNORATES = [

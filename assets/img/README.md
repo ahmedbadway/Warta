@@ -6,7 +6,7 @@ Every image here is a placeholder. Drop your file over it with the exact same fi
 Tips:
 - Keep JPGs under ~200 KB (export at quality 75-80, e.g. squoosh.app). Most visitors are on mobile data.
 - Keep the same aspect ratio, or the image will be cropped (`object-fit: cover`).
-- After replacing, redeploy. Images are browser-cached for 1 day, so returning visitors may see the old one for up to 24h.
+- After replacing, commit to `main`; the GitHub Action republishes the site in about a minute. GitHub Pages caches files for ~10 minutes.
 
 | File | Size (recommended) | Ratio | Where it appears |
 |---|---|---|---|
