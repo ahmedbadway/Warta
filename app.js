@@ -8,7 +8,7 @@
   "use strict";
 
   var C = window.WARTA_CONFIG || {};
-  var IMG = "assets/img/";
+  var IMG = "public/image/";
   var GAME = "ورطة (الورطة الثنائية)";
   var page = document.body.getAttribute("data-page");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

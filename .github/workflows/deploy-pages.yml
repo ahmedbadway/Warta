@@ -28,8 +28,8 @@ jobs:
         run: |
           mkdir _site
           cp ./*.html style.css app.js config.js .nojekyll _site/
-          cp -r assets _site/
-          rm -f _site/assets/img/README.md
+          cp -r assets public _site/
+          rm -f _site/public/image/README.md
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
