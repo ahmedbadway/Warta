@@ -76,27 +76,29 @@ window.WARTA_CONFIG = {
 
   /* ---------------- جوه العلبة / What's in the box ---------------- */
 
-  // الأيقونات المتاحة / Available icons: cards, characters, players, couple, friends, rules, gift, clock
+  // بتظهر كشريط متحرك في الصفحة الرئيسية / Shown as the moving strip on the home page
   boxItems: [
-    { icon: "cards", title: "30 كارت", text: "صراحة وتحدي بالترتيب، من الهادي للمولّع." },
-    { icon: "characters", title: "شخصيتين", text: "برعي النار وبسيوني التلج، ولكل واحد مهارة سرية." },
-    { icon: "players", title: "لاتنين", text: "اللعبة معمولة لاعبين اتنين وش لوش." },
-    { icon: "couple", title: "للمرتبطين والصحاب", text: "مع شريكك، صاحبك، أو أخوك. أي اتنين عندهم جرأة." }
+    { title: "30 كارت", text: "صراحة وتحدي بالترتيب" },
+    { title: "شخصيتين", text: "لكل واحد مهارة سرية" },
+    { title: "لاعبين اتنين", text: "وش لوش" },
+    { title: "للمرتبطين والصحاب", text: "أي اتنين عندهم جرأة" }
   ],
 
   /* ---------------- كروت التجربة / Sample cards ---------------- */
 
   // دي الكروت الوحيدة اللي بتظهر في الموقع. متحطش كل الـ30 هنا.
   // These are the ONLY cards ever shown on the site. Never put the full deck here.
-  // character: "baraey" (برعي 🔥) أو / or "basyouni" (بسيوني 🧊)
+  // character: "baraey" (برعي) أو / or "basyouni" (بسيوني)
   // type: "truth" (صراحة) أو / or "dare" (تحدي)
+  // image: صورة وش الكارت في assets/img/ (5:7). الكلام (text) بيستخدم كـ alt للصورة.
+  // image: photo of the card face in assets/img/ (5:7). "text" is used as the image alt.
   sampleCards: [
-    { number: 2, character: "baraey", type: "truth", text: "إيه أكتر موقف حسيت فيه بكسفة أو إحراج قدامي ومش قادر تنساه؟" },
-    { number: 3, character: "basyouni", type: "dare", text: "اتكلم دقيقة كاملة من غير ما تقفل بؤك أو تضحك قدام التاني." },
-    { number: 4, character: "baraey", type: "truth", text: "لو رجع بيك الزمن، إيه الحاجة الوحيدة اللي ممكن تغيرها في تعاملك معايا؟" },
-    { number: 5, character: "basyouni", type: "dare", text: "ابعت آخر صورة موجودة عندك في الجاليري حالا لآخر شخص كلمته." },
-    { number: 6, character: "baraey", type: "truth", text: "إيه أكتر صفة فيا بتعصبك بس مش بتقولي؟" },
-    { number: 7, character: "basyouni", type: "dare", text: "اعمل 10 تمارين ضغط أو سكووات قدامي دلوقتي." }
+    { number: 2, character: "baraey", type: "truth", image: "card-2.jpg", text: "إيه أكتر موقف حسيت فيه بكسفة أو إحراج قدامي ومش قادر تنساه؟" },
+    { number: 3, character: "basyouni", type: "dare", image: "card-3.jpg", text: "اتكلم دقيقة كاملة من غير ما تقفل بؤك أو تضحك قدام التاني." },
+    { number: 4, character: "baraey", type: "truth", image: "card-4.jpg", text: "لو رجع بيك الزمن، إيه الحاجة الوحيدة اللي ممكن تغيرها في تعاملك معايا؟" },
+    { number: 5, character: "basyouni", type: "dare", image: "card-5.jpg", text: "ابعت آخر صورة موجودة عندك في الجاليري حالا لآخر شخص كلمته." },
+    { number: 6, character: "baraey", type: "truth", image: "card-6.jpg", text: "إيه أكتر صفة فيا بتعصبك بس مش بتقولي؟" },
+    { number: 7, character: "basyouni", type: "dare", image: "card-7.jpg", text: "اعمل 10 تمارين ضغط أو سكووات قدامي دلوقتي." }
   ],
 
   /* ---------------- الأسئلة الشائعة / FAQ ---------------- */

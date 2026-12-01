@@ -10,15 +10,16 @@ Tips:
 
 | File | Size (recommended) | Ratio | Where it appears |
 |---|---|---|---|
-| `hero-box.jpg` | 1000 × 1000 | 1:1 | Hero, first thing on the page (box art) |
-| `box-front.jpg` | 800 × 1000 | 4:5 | "جوه العلبة" section, box front |
-| `box-open.jpg` | 800 × 1000 | 4:5 | "جوه العلبة" section, open box (desktop only, ≥1024px) |
-| `baraey.jpg` | 800 × 800 | 1:1 | Characters section, برعي portrait |
-| `basyouni.jpg` | 800 × 800 | 1:1 | Characters section, بسيوني portrait |
-| `card-back.jpg` | 500 × 700 | 5:7 | "جرّب كارت" section, the face-down deck |
-| `gallery-1.jpg` … `gallery-6.jpg` | 800 × 1000 | 4:5 | Gallery (swipe on mobile, 3-column grid on desktop) |
-| `review-1.jpg` … `review-3.jpg` | 540 × 960 | 9:16 | Reviews section. Only shown if listed in `config.js` → `reviews`, e.g. `{ image: "review-1.jpg" }` |
-| `logo.png` | 512 × 512, transparent | 1:1 | Top bar, footer, browser tab icon (favicon) |
-| `og-image.jpg` | 1200 × 630 | 1.91:1 | Preview when the link is shared on WhatsApp / Instagram / Facebook (not visible on the page) |
+| `hero-box.jpg` | 1000 × 1000 | 1:1 | Home (`index.html`), hero box art |
+| `box-open.jpg` | 800 × 1000 | 4:5 | Home: small pill inside the headline, and the photo strip |
+| `box-front.jpg` | 800 × 1000 | 4:5 | Home: photo strip "العلبة على الطبيعة" |
+| `gallery-1.jpg` … `gallery-6.jpg` | 800 × 1000 | 4:5 | Home: photo strip (swipe sideways) |
+| `baraey.jpg` | 800 × 800 | 1:1 | Home: character section, برعي |
+| `basyouni.jpg` | 800 × 800 | 1:1 | Home: character section, بسيوني |
+| `card-back.jpg` | 500 × 700 | 5:7 | Cards page (`cards.html`): the face-down deck and the back of every flipped card |
+| `card-2.jpg` … `card-7.jpg` | 500 × 700 | 5:7 | Cards page: the face of each sample card. The number matches the card number in `config.js` → `sampleCards` |
+| `review-1.jpg` … `review-3.jpg` | 540 × 960 | 9:16 | Feedback page (`feedback.html`). Only shown if listed in `config.js` → `reviews`, e.g. `{ image: "review-1.jpg", name: "..." }` |
+| `logo.png` | 512 × 512, transparent | 1:1 | Header and footer on every page, browser tab icon |
+| `og-image.jpg` | 1200 × 630 | 1.91:1 | Link preview on WhatsApp / Instagram / Facebook (not visible on the page) |
 
 Note: WhatsApp caches link previews. After replacing `og-image.jpg`, re-scrape it at https://developers.facebook.com/tools/debug/ so the new preview shows.

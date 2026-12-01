@@ -27,7 +27,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp index.html style.css app.js config.js .nojekyll _site/
+          cp ./*.html style.css app.js config.js .nojekyll _site/
           cp -r assets _site/
           rm -f _site/assets/img/README.md
 
