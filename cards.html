@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>اسحب كارت | ورطة</title>
+  <meta name="description" content="جرّب 6 كروت من لعبة ورطة (الورطة الثنائية): اسحب كارت صراحة أو تحدي وشوف هتتورط في إيه.">
+  <meta name="theme-color" content="#1d1714">
+  <link rel="canonical" href="https://ahmedbadway.github.io/Warta/cards.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="ع البلاطة">
+  <meta property="og:url" content="https://ahmedbadway.github.io/Warta/cards.html">
+  <meta property="og:title" content="اسحب كارت | ورطة">
+  <meta property="og:description" content="جرّب 6 كروت من لعبة ورطة (الورطة الثنائية): اسحب كارت صراحة أو تحدي وشوف هتتورط في إيه.">
+  <meta property="og:image" content="https://ahmedbadway.github.io/Warta/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="علبة لعبة ورطة">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="اسحب كارت | ورطة">
+  <meta name="twitter:description" content="جرّب 6 كروت من لعبة ورطة (الورطة الثنائية): اسحب كارت صراحة أو تحدي وشوف هتتورط في إيه.">
+  <meta name="twitter:image" content="https://ahmedbadway.github.io/Warta/assets/img/og-image.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="cards">
+  <a class="skip-link" href="#main">روح للمحتوى</a>
+
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="ع البلاطة، الصفحة الرئيسية">
+      <img src="assets/img/logo.png" alt="" width="40" height="40">
+      <span>ع البلاطة</span>
+    </a>
+  </header>
+
+  <nav class="dock" aria-label="صفحات الموقع">
+    <a href="index.html">اللعبة</a>
+    <a href="cards.html" aria-current="page">الكروت</a>
+    <a href="feedback.html">الآراء</a>
+    <a href="contact.html" class="dock__order">اطلب الورطة</a>
+  </nav>
+
+  <main id="main">
+    <header class="page-head page-head--tight wrap">
+      <h1 class="title-xl">اسحب كارت</h1>
+      <p class="lead">دي 6 كروت بس من الـ30. اسحب وشوف هتتورط في إيه.</p>
+    </header>
+
+    <section class="wrap table" aria-label="طاولة اللعب">
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="stage__slot">الكارت اللي هتسحبه هيظهر هنا</div>
+      </div>
+      <div class="table__bar">
+        <button class="deck" id="deck" type="button">
+            <img src="assets/img/card-back.jpg" alt="" width="500" height="700" loading="lazy" decoding="async">
+            <img src="assets/img/card-back.jpg" alt="" width="500" height="700" loading="lazy" decoding="async">
+            <img src="assets/img/card-back.jpg" alt="" width="500" height="700" loading="lazy" decoding="async">
+        </button>
+        <div class="table__meta">
+          <p class="table__count" id="count">اتسحب 0 من 6</p>
+          <p class="table__hint" id="hint"></p>
+        </div>
+      </div>
+
+      <div class="notice-panel" id="upsell" hidden>
+        <h2>عاوز الـ30 كارت؟ اطلبها</h2>
+        <a class="btn" href="contact.html">اطلب الورطة دلوقتي <span class="btn__price"><span data-price="now"></span><s data-price="old" hidden></s></span></a>
+      </div>
+      <div class="notice-panel" id="done" hidden>
+        <h2>دي كل كروت التجربة</h2>
+        <p>الـ24 كارت الباقيين جوه العلبة.</p>
+        <a class="btn" href="contact.html">اطلب الورطة دلوقتي <span class="btn__price"><span data-price="now"></span><s data-price="old" hidden></s></span></a>
+        <button class="btn btn--ghost" id="reshuffle" type="button">اخلط تاني</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <a class="brand" href="index.html" aria-label="ع البلاطة">
+        <img src="assets/img/logo.png" alt="" width="40" height="40" loading="lazy">
+        <span>ع البلاطة</span>
+      </a>
+      <ul class="footer__links">
+        <li><a href="index.html">اللعبة</a></li>
+        <li><a href="cards.html">الكروت</a></li>
+        <li><a href="feedback.html">الآراء</a></li>
+        <li><a href="contact.html">اطلب الورطة</a></li>
+      </ul>
+      <ul class="footer__links" id="socials"></ul>
+    </div>
+    <div class="wrap"><p class="footer__copy">ورطة (الورطة الثنائية)، لعبة كروت من ع البلاطة.</p></div>
+  </footer>
+</body>
+</html>

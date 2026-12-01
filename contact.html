@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>اطلب ورطة | السعر والتوصيل</title>
+  <meta name="description" content="اطلب لعبة ورطة (الورطة الثنائية): السعر، مصاريف الشحن، ومدة التوصيل. الطلب على واتساب والدفع كاش عند الاستلام.">
+  <meta name="theme-color" content="#1d1714">
+  <link rel="canonical" href="https://ahmedbadway.github.io/Warta/contact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="ع البلاطة">
+  <meta property="og:url" content="https://ahmedbadway.github.io/Warta/contact.html">
+  <meta property="og:title" content="اطلب ورطة | السعر والتوصيل">
+  <meta property="og:description" content="اطلب لعبة ورطة (الورطة الثنائية): السعر، مصاريف الشحن، ومدة التوصيل. الطلب على واتساب والدفع كاش عند الاستلام.">
+  <meta property="og:image" content="https://ahmedbadway.github.io/Warta/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="علبة لعبة ورطة">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="اطلب ورطة | السعر والتوصيل">
+  <meta name="twitter:description" content="اطلب لعبة ورطة (الورطة الثنائية): السعر، مصاريف الشحن، ومدة التوصيل. الطلب على واتساب والدفع كاش عند الاستلام.">
+  <meta name="twitter:image" content="https://ahmedbadway.github.io/Warta/assets/img/og-image.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">روح للمحتوى</a>
+
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="ع البلاطة، الصفحة الرئيسية">
+      <img src="assets/img/logo.png" alt="" width="40" height="40">
+      <span>ع البلاطة</span>
+    </a>
+  </header>
+
+  <nav class="dock" aria-label="صفحات الموقع">
+    <a href="index.html">اللعبة</a>
+    <a href="cards.html">الكروت</a>
+    <a href="feedback.html">الآراء</a>
+    <a href="contact.html" class="dock__order" aria-current="page">اطلب الورطة</a>
+  </nav>
+
+  <main id="main">
+    <header class="page-head wrap">
+      <h1 class="title-xl">اطلب الورطة</h1>
+      <p class="lead">املا البيانات والطلب هيتبعت لنا على واتساب نأكده معاك.</p>
+    </header>
+
+    <section class="wrap order-grid" aria-label="الطلب">
+      <aside class="offer" aria-label="السعر والتوصيل">
+        <div class="offer__price"><b data-price="now"></b><s data-price="old" hidden></s></div>
+        <ul class="offer__facts">
+          <li><span class="k">الدفع</span><span class="v">كاش عند الاستلام</span></li>
+          <li><span class="k">الشحن</span><span class="v" data-price="delivery"></span></li>
+          <li><span class="k">مدة التوصيل</span><span class="v" data-config="deliveryTime"></span></li>
+          <li><span class="k">بنوصّل</span><span class="v" data-config="deliveryAreas"></span></li>
+          <li><span class="k">جوه العلبة</span><span class="v">30 كارت وشخصيتين، للاعبين اتنين</span></li>
+        </ul>
+      </aside>
+
+      <form class="order" id="order-form" novalidate>
+        <div class="field">
+          <label for="f-name">الاسم</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <p class="field__error" id="e-name" hidden>اكتب اسمك عشان نعرف نوصلك.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">رقم الموبايل</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="01xxxxxxxxx" maxlength="20">
+          <p class="field__error" id="e-phone" hidden>الرقم ده مش شبه رقم موبايل مصري. لازم يبدأ بـ 010 أو 011 أو 012 أو 015 ويكون 11 رقم.</p>
+        </div>
+        <div class="field">
+          <label for="f-gov">المحافظة</label>
+          <select id="f-gov" name="governorate" required>
+            <option value="" selected disabled>اختار المحافظة</option>
+          </select>
+          <p class="field__error" id="e-gov" hidden>اختار المحافظة.</p>
+        </div>
+        <div class="field">
+          <label for="f-address">العنوان بالتفصيل</label>
+          <textarea id="f-address" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="المنطقة، الشارع، رقم العمارة، الدور"></textarea>
+          <p class="field__error" id="e-address" hidden>اكتب العنوان عشان المندوب يوصلك.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="qty-label">الكمية</span>
+          <div class="qty" role="group" aria-labelledby="qty-label">
+            <button type="button" class="qty__btn" data-qty="1" aria-label="زوّد علبة">+</button>
+            <output id="f-qty" aria-live="polite">1</output>
+            <button type="button" class="qty__btn" data-qty="-1" aria-label="قلّل علبة">&minus;</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-notes">ملاحظات <span class="optional">(اختياري)</span></label>
+          <textarea id="f-notes" name="notes" rows="2" maxlength="300" placeholder="ميعاد مناسب للتوصيل، هدية، أي حاجة"></textarea>
+        </div>
+
+        <dl class="summary" aria-live="polite">
+          <div><dt>العلبة × <span data-sum="qty">1</span></dt><dd data-sum="items"></dd></div>
+          <div><dt>التوصيل <span data-sum="gov"></span></dt><dd data-sum="delivery"></dd></div>
+          <div class="summary__total"><dt>الإجمالي</dt><dd data-sum="total"></dd></div>
+        </dl>
+
+        <p class="form-notice" id="form-notice" role="alert" hidden></p>
+
+        <button class="btn btn--block" type="submit" id="submit-btn">
+          <span class="btn__label">ابعت الطلب على واتساب</span>
+          <span class="btn__loading" aria-hidden="true">لحظة..</span>
+        </button>
+        <p class="cod"><b>الدفع كاش عند الاستلام.</b> مش هتدفع أي حاجة دلوقتي.</p>
+        <div class="alt-order">
+          <span>مش حابب تملا فورم؟</span>
+          <a class="btn btn--ghost" href="#" id="wa-quick">اطلب على واتساب</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="wrap wrap--text faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="title-l">أسئلة قبل ما تطلب</h2>
+      <div id="faq-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <a class="brand" href="index.html" aria-label="ع البلاطة">
+        <img src="assets/img/logo.png" alt="" width="40" height="40" loading="lazy">
+        <span>ع البلاطة</span>
+      </a>
+      <ul class="footer__links">
+        <li><a href="index.html">اللعبة</a></li>
+        <li><a href="cards.html">الكروت</a></li>
+        <li><a href="feedback.html">الآراء</a></li>
+        <li><a href="contact.html">اطلب الورطة</a></li>
+      </ul>
+      <ul class="footer__links" id="socials"></ul>
+    </div>
+    <div class="wrap"><p class="footer__copy">ورطة (الورطة الثنائية)، لعبة كروت من ع البلاطة.</p></div>
+  </footer>
+</body>
+</html>
