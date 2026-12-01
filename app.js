@@ -129,175 +129,110 @@
     } else if (track) {
       track.closest(".marquee").hidden = true;
     }
-
-    // Split the reading paragraph into words for the scroll-scrubbed reveal
-    var text = $("[data-split]");
-    if (text) {
-      var plain = text.textContent.trim().replace(/\s+/g, " ");
-      var words = plain.split(" ");
-      var step = 90 / Math.max(words.length, 1);
-      text.setAttribute("aria-label", plain);
-      text.innerHTML = words.map(function (w, i) {
-        return '<span class="w" aria-hidden="true" style="--p:' + (i * step).toFixed(2) + '">' + esc(w) + "</span>";
-      }).join(" ");
-    }
   }
 
   /* =========================================================
      CARDS (الكروت)
      ========================================================= */
   function initCards() {
-    var stage = $("#stage");
-    var deck = $("#deck");
+    var pile = $("#pile");
+    var top = $("#pile-top");
     var countEl = $("#count");
     var hintEl = $("#hint");
+    var announce = $("#announce");
     var upsell = $("#upsell");
     var done = $("#done");
-    var reshuffle = $("#reshuffle");
-    var samples = Array.isArray(C.sampleCards) ? C.sampleCards.slice() : [];
-    var total = samples.length;
-    var pile = [];
-    var drawn = 0;
+    var restart = $("#restart");
+    // In order, like the real deck (the game is played "بالترتيب")
+    var cards = (Array.isArray(C.sampleCards) ? C.sampleCards.slice() : [])
+      .sort(function (a, b) { return num(a.number) - num(b.number); });
+    var total = cards.length;
+    var next = 0;
     var current = null;
     var busy = false;
     var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-    function shuffle() {
-      pile = samples.slice();
-      for (var i = pile.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = pile[i]; pile[i] = pile[j]; pile[j] = t;
-      }
+    function update() {
+      var left = total - next;
+      pile.setAttribute("data-left", String(Math.min(left, 3)));
+      if (next) pile.setAttribute("data-started", ""); else pile.removeAttribute("data-started");
+      countEl.textContent = next + " من " + total;
+      hintEl.textContent = !next ? "دوس على الكوتشينة عشان تقلب أول كارت"
+        : left ? "دوس على الكارت عشان اللي بعده"
+        : "ده آخر كارت في التجربة";
+      pile.disabled = !left;
+      pile.setAttribute("aria-label", left ? "اقلب الكارت اللي بعده، فاضل " + left : "خلصت كروت التجربة");
     }
 
-    function updateMeta() {
-      var left = total - drawn;
-      countEl.textContent = "اتسحب " + drawn + " من " + total;
-      hintEl.textContent = left ? "اسحب الكارت بإيدك يمين أو شمال، أو دوس على الكوتشينة" : "خلصت كروت التجربة";
-      deck.disabled = !left;
-      deck.setAttribute("aria-label", left ? "اسحب كارت، فاضل " + left : "مفيش كروت تانية");
-    }
-
+    // A card is built from spans + img so it is valid inside the <button>
     function buildCard(card) {
-      var fig = document.createElement("figure");
-      fig.className = "pcard " + (card.character === "basyouni" ? "pcard--ice" : "pcard--fire");
-      fig.innerHTML =
-        '<div class="pcard__inner">' +
-          '<div class="pcard__face pcard__front"><img src="' + IMG + esc(card.image) + '" alt="' + esc("الكارت " + card.number + ": " + card.text) + '" width="500" height="700" draggable="false"></div>' +
-          '<div class="pcard__face pcard__back"><img src="' + IMG + 'card-back.jpg" alt="" width="500" height="700" draggable="false"></div>' +
-        "</div>";
-      return fig;
+      var el = document.createElement("span");
+      el.className = "pcard " + (card.character === "basyouni" ? "pcard--ice" : "pcard--fire");
+      el.innerHTML =
+        '<span class="pcard__inner">' +
+          '<span class="pcard__face pcard__front"><img src="' + IMG + esc(card.image) + '" alt="" width="500" height="700"></span>' +
+          '<span class="pcard__face pcard__back"><img src="' + IMG + 'card-back.jpg" alt="" width="500" height="700"></span>' +
+        "</span>";
+      return el;
     }
 
-    // Throw the current card off the table (dir: -1 left, 1 right)
-    function discard(dir, fromX) {
+    // The face-up card slides off to the left, in reading direction
+    function discard() {
       if (!current) return;
       var el = current;
       current = null;
-      el.style.pointerEvents = "none";
       if (reduceMotion) { el.remove(); return; }
-      var x = fromX || 0;
-      var anim = el.animate([
-        { transform: "translateX(" + x + "px) rotate(" + (x / 20) + "deg)", opacity: 1 },
-        { transform: "translateX(" + (dir * 130) + "vw) rotate(" + (dir * 24) + "deg)", opacity: 0.4 }
-      ], { duration: 420, easing: EASE, fill: "forwards" });
-      anim.onfinish = function () { el.remove(); };
+      el.animate([
+        { transform: "none", opacity: 1 },
+        { transform: "translate(-115%, 12px) rotate(-14deg)", opacity: 0 }
+      ], { duration: 380, easing: EASE, fill: "forwards" }).onfinish = function () { el.remove(); };
     }
 
-    function draw(dir, fromX) {
-      if (busy || drawn >= total) return;
+    function flipNext() {
+      if (busy || next >= total) return;
       busy = true;
-      if (!pile.length) shuffle();
-      var card = pile.pop();
-      discard(dir || -1, fromX);
-
-      var slot = $(".stage__slot", stage);
-      if (slot) slot.hidden = true;
+      var card = cards[next];
+      next += 1;
+      discard();
 
       var el = buildCard(card);
-      stage.appendChild(el);
+      top.appendChild(el);
       current = el;
-      drawn += 1;
-      updateMeta();
-      bindSwipe(el);
+      update();
+      announce.textContent = "الكارت " + card.number + ": " + card.text;
 
       var finish = function () {
         busy = false;
-        if (drawn >= 3 && drawn < total && upsell.hidden) { upsell.hidden = false; upsell.classList.add("enter"); }
-        if (drawn >= total) { upsell.hidden = true; done.hidden = false; done.classList.add("enter"); }
+        if (next >= 3 && next < total && upsell.hidden) { upsell.hidden = false; upsell.classList.add("enter"); }
+        if (next >= total) { upsell.hidden = true; done.hidden = false; done.classList.add("enter"); }
       };
-
       if (reduceMotion) {
         el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "linear" }).onfinish = finish;
         return;
       }
-      // Fly from the deck to the stage while flipping face up
-      var d = deck.getBoundingClientRect();
-      var s = stage.getBoundingClientRect();
-      var dx = (d.left + d.width / 2) - (s.left + s.width / 2);
-      var dy = (d.top + d.height / 2) - (s.top + s.height / 2);
-      var scale = d.width / s.width;
+      // Lift off the deck while turning face up
       el.animate([
-        { transform: "translate(" + dx + "px," + dy + "px) scale(" + scale + ") rotate(-8deg)" },
-        { transform: "translate(0,0) scale(1) rotate(0deg)" }
-      ], { duration: 700, easing: EASE });
+        { transform: "none" },
+        { transform: "translateY(-18px) scale(1.04)", offset: 0.45 },
+        { transform: "none" }
+      ], { duration: 640, easing: EASE });
       $(".pcard__inner", el).animate([
         { transform: "rotateY(-180deg)" },
         { transform: "rotateY(0deg)" }
-      ], { duration: 700, easing: EASE }).onfinish = finish;
+      ], { duration: 640, easing: EASE }).onfinish = finish;
     }
 
-    // Drag the face-up card; throw it (distance or velocity) to draw the next one
-    function bindSwipe(el) {
-      var startX = 0, x = 0, lastX = 0, lastT = 0, velocity = 0, dragging = false, id = null;
-      el.addEventListener("pointerdown", function (e) {
-        if (busy) return;
-        dragging = true; id = e.pointerId; startX = e.clientX; x = 0;
-        lastX = e.clientX; lastT = e.timeStamp; velocity = 0;
-        el.setPointerCapture(id);
-        el.style.transition = "none";
-      });
-      el.addEventListener("pointermove", function (e) {
-        if (!dragging || e.pointerId !== id) return;
-        x = e.clientX - startX;
-        var dt = Math.max(e.timeStamp - lastT, 1);
-        velocity = (e.clientX - lastX) / dt;
-        lastX = e.clientX; lastT = e.timeStamp;
-        el.style.transform = "translateX(" + x + "px) rotate(" + (x / 20) + "deg)";
-      });
-      function release(e) {
-        if (!dragging || e.pointerId !== id) return;
-        dragging = false;
-        var thrown = Math.abs(x) > 90 || Math.abs(velocity) > 0.5;
-        if (thrown && drawn < total) {
-          el.style.transform = "";
-          draw(x < 0 ? -1 : 1, x);
-        } else if (Math.abs(x) < 6 && drawn < total) {
-          el.style.transform = "";
-          draw(-1, 0); // a tap on the card also draws the next one
-        } else {
-          el.style.transition = "transform 320ms " + EASE;
-          el.style.transform = "";
-        }
-      }
-      el.addEventListener("pointerup", release);
-      el.addEventListener("pointercancel", release);
-    }
-
-    deck.addEventListener("click", function () { draw(-1, 0); });
-    reshuffle.addEventListener("click", function () {
-      discard(1, 0);
-      drawn = 0; pile = []; busy = false;
-      done.hidden = true; upsell.hidden = true;
-      var slot = $(".stage__slot", stage);
-      if (slot) slot.hidden = false;
-      shuffle();
-      updateMeta();
-      deck.focus();
+    pile.addEventListener("click", flipNext);
+    restart.addEventListener("click", function () {
+      discard();
+      next = 0; busy = false;
+      upsell.hidden = true; done.hidden = true;
+      announce.textContent = "";
+      update();
+      pile.focus();
     });
 
-    shuffle();
-    updateMeta();
+    update();
   }
 
   /* =========================================================
