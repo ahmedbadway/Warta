@@ -10,16 +10,19 @@ permissions:
   pages: write
   id-token: write
 
+# One deployment at a time. Do not cancel a deployment that is already
+# running, so a production deploy is never cut off halfway.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Build and upload in one job, deploy in a second job.
+  # Deploying in the same job right after the upload can race GitHub's
+  # artifact API ("No artifacts named github-pages were found"), and a
+  # re-run of that job then fails with two artifacts of the same name.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,5 +38,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
