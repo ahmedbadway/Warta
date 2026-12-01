@@ -90,8 +90,8 @@ window.WARTA_CONFIG = {
   // These are the ONLY cards ever shown on the site. Never put the full deck here.
   // character: "baraey" (برعي) أو / or "basyouni" (بسيوني)
   // type: "truth" (صراحة) أو / or "dare" (تحدي)
-  // image: صورة وش الكارت في assets/img/ (5:7). الكلام (text) بيستخدم كـ alt للصورة.
-  // image: photo of the card face in assets/img/ (5:7). "text" is used as the image alt.
+  // image: صورة وش الكارت في public/image/ (5:7). الكلام (text) بيستخدم كـ alt للصورة.
+  // image: photo of the card face in public/image/ (5:7). "text" is used as the image alt.
   sampleCards: [
     { number: 2, character: "baraey", type: "truth", image: "card-2.jpg", text: "إيه أكتر موقف حسيت فيه بكسفة أو إحراج قدامي ومش قادر تنساه؟" },
     { number: 3, character: "basyouni", type: "dare", image: "card-3.jpg", text: "اتكلم دقيقة كاملة من غير ما تقفل بؤك أو تضحك قدام التاني." },
@@ -121,6 +121,6 @@ window.WARTA_CONFIG = {
   // Empty = the whole section and its nav link are not rendered.
   // Only real customer messages. Never invent reviews.
   // شكل كل عنصر / Item shape: { image: "review-1.jpg", quote: "...", name: "..." } (كله اختياري / all optional)
-  // الصور بتتقري من assets/img/ / Images are read from assets/img/
+  // الصور بتتقري من public/image/ / Images are read from public/image/
   reviews: []
 };
